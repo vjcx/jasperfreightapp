@@ -1,19 +1,17 @@
 import "date-fns";
 import React from "react";
-import Grid from "@material-ui/core/Grid";
-// import { makeStyles } from "@material-ui/core/styles";
-import Typography from "@material-ui/core/Typography";
-import TextField from "@material-ui/core/TextField";
-import FormControl from "@material-ui/core/FormControl";
-import OutlinedInput from "@material-ui/core/OutlinedInput";
-import InputLabel from "@material-ui/core/InputLabel";
-import Select from "@material-ui/core/Select";
-import InputAdornment from "@material-ui/core/InputAdornment";
-import DateFnsUtils from "@date-io/date-fns";
-import {
-  MuiPickersUtilsProvider,
-  KeyboardDatePicker
-} from "@material-ui/pickers";
+import Grid from "@mui/material/Grid";
+// import { makeStyles } from "@mui/styles";
+import Typography from "@mui/material/Typography";
+import TextField from "@mui/material/TextField";
+import FormControl from "@mui/material/FormControl";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import InputLabel from "@mui/material/InputLabel";
+import Select from "@mui/material/Select";
+import InputAdornment from "@mui/material/InputAdornment";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
 // const useStyles = makeStyles(theme => ({
 //   paper: {
@@ -148,42 +146,30 @@ export default function GeneralInfo() {
           />
         </Grid>
         <Grid item xs={6} sm={3}>
-          <MuiPickersUtilsProvider utils={DateFnsUtils}>
-            {/* <Grid container justify="space-around"> */}
-            <KeyboardDatePicker
-              disableToolbar
-              id="arrivalDate"
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DatePicker
               label="Date of Arrival"
-              variant="inline"
-              inputVariant="outlined"
-              format="dd/MM/yyyy"
+              inputFormat="dd/MM/yyyy"
               value={values.arrivalDate}
               onChange={handleDateChange("arrivalDate")}
-              KeyboardButtonProps={{
-                "aria-label": "sets arrival date"
-              }}
+              renderInput={(params) => (
+                <TextField {...params} id="arrivalDate" name="arrivalDate" variant="outlined" />
+              )}
             />
-            {/* </Grid> */}
-          </MuiPickersUtilsProvider>
+          </LocalizationProvider>
         </Grid>
         <Grid item xs={6} sm={3}>
-          <MuiPickersUtilsProvider utils={DateFnsUtils}>
-            {/* <Grid container justify="space-around"> */}
-            <KeyboardDatePicker
-              disableToolbar
-              id="etd"
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <DatePicker
               label="ETD"
-              variant="inline"
-              inputVariant="outlined"
-              format="dd/MM/yyyy"
+              inputFormat="dd/MM/yyyy"
               value={values.etd}
               onChange={handleDateChange("etd")}
-              KeyboardButtonProps={{
-                "aria-label": "sets ETD"
-              }}
+              renderInput={(params) => (
+                <TextField {...params} id="etd" name="etd" variant="outlined" />
+              )}
             />
-            {/* </Grid> */}
-          </MuiPickersUtilsProvider>
+          </LocalizationProvider>
         </Grid>
         <Grid item xs={6} sm={3}>
           <TextField

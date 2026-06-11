@@ -1,11 +1,10 @@
 import React from "react";
-import { ThemeProvider } from "@material-ui/styles";
-import { createMuiTheme } from "@material-ui/core/styles";
-import { green, yellow } from "@material-ui/core/colors";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { green, yellow } from "@mui/material/colors";
 import { BrowserRouter as Router } from "react-router-dom";
 import AppShell from "./AppShell";
 
-const theme = createMuiTheme({
+const theme = createTheme({
   palette: {
     primary: green,
     secondary: yellow

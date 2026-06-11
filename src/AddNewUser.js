@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import clsx from "clsx";
-import Button from "@material-ui/core/Button";
-import { makeStyles } from "@material-ui/core/styles";
+import Button from "@mui/material/Button";
+import { makeStyles } from "@mui/styles";
 import {
   TextField,
   Dialog,
@@ -13,10 +12,10 @@ import {
   FormControlLabel,
   InputAdornment,
   IconButton
-} from "@material-ui/core";
-import Switch from "@material-ui/core/Switch";
-import Visibility from "@material-ui/icons/Visibility";
-import VisibilityOff from "@material-ui/icons/VisibilityOff";
+} from "@mui/material";
+import Switch from "@mui/material/Switch";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
 const useStyles = makeStyles(theme => ({
   container: {
@@ -24,8 +23,8 @@ const useStyles = makeStyles(theme => ({
     flexWrap: "wrap"
   },
   textField: {
-    marginLeft: theme.spacing.unit,
-    marginRight: theme.spacing.unit
+    marginLeft: theme.spacing(1),
+    marginRight: theme.spacing(1)
   },
   menu: {
     width: 200
@@ -131,7 +130,7 @@ function AddNewUser({ openDialog, handleClose }) {
           </TextField>
           <TextField
             id="outlined-adornment-password"
-            className={clsx(classes.margin, classes.textField)}
+            className={classes.textField}
             variant="outlined"
             type={showPassword ? "text" : "password"}
             label="Password"

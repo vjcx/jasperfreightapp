@@ -1,16 +1,15 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { makeStyles } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
-import Paper from "@material-ui/core/Paper";
-import {
-  MuiPickersUtilsProvider,
-  KeyboardDatePicker
-} from "@material-ui/pickers";
-import DateFnsUtils from "@date-io/date-fns";
-import Button from "@material-ui/core/Button";
-import Typography from "@material-ui/core/Typography";
-import CircularProgress from "@material-ui/core/CircularProgress";
+import { makeStyles } from "@mui/styles";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import CircularProgress from "@mui/material/CircularProgress";
+import TextField from "@mui/material/TextField";
 import Title from "./Title";
 
 const useStyles = makeStyles(theme => ({
@@ -111,34 +110,26 @@ export default function Dashboard() {
       <Grid item xs={12}>
         <Paper className={classes.paper}>
           <Title>Query</Title>
-          <MuiPickersUtilsProvider utils={DateFnsUtils}>
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
             <form onSubmit={handleSubmit}>
-              <Grid container justify="space-around">
-                <KeyboardDatePicker
-                  // variant="inline"
-                  format="dd/MM/yyyy"
-                  margin="normal"
-                  id="start-date"
-                  name="startDate"
+              <Grid container justifyContent="space-around">
+                <DatePicker
                   label="Start Date"
+                  inputFormat="dd/MM/yyyy"
                   value={selectedDateStart}
                   onChange={handleStartDateChange}
-                  KeyboardButtonProps={{
-                    "aria-label": "change date"
-                  }}
+                  renderInput={(params) => (
+                    <TextField {...params} id="start-date" name="startDate" />
+                  )}
                 />
-                <KeyboardDatePicker
-                  // variant="inline"
-                  format="dd/MM/yyyy"
-                  margin="normal"
-                  id="end-date"
-                  name="endDate"
-                  label=" End Date"
+                <DatePicker
+                  label="End Date"
+                  inputFormat="dd/MM/yyyy"
                   value={selectedDateEnd}
                   onChange={handleEndDateChange}
-                  KeyboardButtonProps={{
-                    "aria-label": "change date"
-                  }}
+                  renderInput={(params) => (
+                    <TextField {...params} id="end-date" name="endDate" />
+                  )}
                 />
                 <Button
                   variant="contained"
@@ -150,7 +141,7 @@ export default function Dashboard() {
                 </Button>
               </Grid>
             </form>
-          </MuiPickersUtilsProvider>
+          </LocalizationProvider>
         </Paper>
       </Grid>
       <Grid item xs={12}>

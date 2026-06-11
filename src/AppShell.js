@@ -1,21 +1,21 @@
 import React from "react";
 import clsx from "clsx";
-import { makeStyles } from "@material-ui/core/styles";
-import CssBaseline from "@material-ui/core/CssBaseline";
-import { Switch, Route } from "react-router-dom";
-import Drawer from "@material-ui/core/Drawer";
-import AppBar from "@material-ui/core/AppBar";
-import Toolbar from "@material-ui/core/Toolbar";
-import List from "@material-ui/core/List";
-import Typography from "@material-ui/core/Typography";
-import Divider from "@material-ui/core/Divider";
-import IconButton from "@material-ui/core/IconButton";
-import Badge from "@material-ui/core/Badge";
-import Container from "@material-ui/core/Container";
-import Link from "@material-ui/core/Link";
-import MenuIcon from "@material-ui/icons/Menu";
-import ChevronLeftIcon from "@material-ui/icons/ChevronLeft";
-import NotificationsIcon from "@material-ui/icons/Notifications";
+import { makeStyles } from "@mui/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { Routes, Route } from "react-router-dom";
+import Drawer from "@mui/material/Drawer";
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import List from "@mui/material/List";
+import Typography from "@mui/material/Typography";
+import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
+import Badge from "@mui/material/Badge";
+import Container from "@mui/material/Container";
+import Link from "@mui/material/Link";
+import MenuIcon from "@mui/icons-material/Menu";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import NotificationsIcon from "@mui/icons-material/Notifications";
 import Dashboard from "./Dashboard";
 import ReportQuery from "./ReportQuery";
 import PilotageChit from "./PilotageChit";
@@ -192,19 +192,15 @@ export default function AppShell() {
       <main className={classes.content}>
         <div className={classes.appBarSpacer} />
         <Container maxWidth="lg" className={classes.container}>
-          <Switch>
-            <Route exact path="/" render={props => <Dashboard />} />
-            <Route exact path="/dashboard" render={props => <Dashboard />} />
-            <Route exact path="/agents" component={Profile} />
-            <Route exact path="/query" component={ReportQuery} />
-            <Route exact path="/PilotageChit" component={PilotageChit} />
-            <Route
-              exact
-              path="/MastersDeclaration"
-              component={MastersDeclaration}
-            />
-            <Route exact path="/GenericReport" component={GenericReport} />
-          </Switch>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/agents" element={<Profile />} />
+            <Route path="/query" element={<ReportQuery />} />
+            <Route path="/PilotageChit" element={<PilotageChit />} />
+            <Route path="/MastersDeclaration" element={<MastersDeclaration />} />
+            <Route path="/GenericReport" element={<GenericReport />} />
+          </Routes>
         </Container>
         <Copyright />
       </main>

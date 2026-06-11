@@ -1,19 +1,19 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import List from "@material-ui/core/List";
-import ListItem from "@material-ui/core/ListItem";
-import ListItemIcon from "@material-ui/core/ListItemIcon";
-import ListItemText from "@material-ui/core/ListItemText";
-import ListSubheader from "@material-ui/core/ListSubheader";
-import DashboardIcon from "@material-ui/icons/Dashboard";
-import PeopleIcon from "@material-ui/icons/People";
-import BarChartIcon from "@material-ui/icons/BarChart";
-import LayersIcon from "@material-ui/icons/Layers";
-import AssignmentIcon from "@material-ui/icons/Assignment";
-import ExpandLess from "@material-ui/icons/ExpandLess";
-import ExpandMore from "@material-ui/icons/ExpandMore";
-import Collapse from "@material-ui/core/Collapse";
-import { makeStyles } from "@material-ui/core/styles";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ListSubheader from "@mui/material/ListSubheader";
+import DashboardIcon from "@mui/icons-material/Dashboard";
+import PeopleIcon from "@mui/icons-material/People";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import LayersIcon from "@mui/icons-material/Layers";
+import AssignmentIcon from "@mui/icons-material/Assignment";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import Collapse from "@mui/material/Collapse";
+import { makeStyles } from "@mui/styles";
 
 const useStyles = makeStyles(theme => ({
   nested: {
@@ -37,17 +37,13 @@ export function MainListItems() {
   return (
     <div>
       <NavLink
-        exact
+        end
         to="/"
-        activeStyle={{
-          fontWeight: "bold",
-          color: "#fdd835",
-          textDecoration: "none"
-        }}
-        style={{
+        style={({ isActive }) => ({
           textDecoration: "none",
-          color: "#616161"
-        }}
+          color: isActive ? "#fdd835" : "#616161",
+          fontWeight: isActive ? "bold" : "normal"
+        })}
       >
         <ListItem button>
           <ListItemIcon>
@@ -59,15 +55,11 @@ export function MainListItems() {
 
       <NavLink
         to="/agents"
-        activeStyle={{
-          fontWeight: "bold",
-          color: "#fdd835",
-          textDecoration: "none"
-        }}
-        style={{
+        style={({ isActive }) => ({
           textDecoration: "none",
-          color: "#616161"
-        }}
+          color: isActive ? "#fdd835" : "#616161",
+          fontWeight: isActive ? "bold" : "normal"
+        })}
       >
         <ListItem button>
           <ListItemIcon>
@@ -88,14 +80,10 @@ export function MainListItems() {
         <List component="div" disablePadding>
           <NavLink
             to="/query"
-            activeStyle={{
-              color: "#fdd835",
-              textDecoration: "none"
-            }}
-            style={{
+            style={({ isActive }) => ({
               textDecoration: "none",
-              color: "#616161"
-            }}
+              color: isActive ? "#fdd835" : "#616161"
+            })}
           >
             <ListItem button className={classes.nested}>
               <ListItemText primary="Data of Traffic" variant="body1" />
@@ -103,14 +91,10 @@ export function MainListItems() {
           </NavLink>
           <NavLink
             to="#"
-            activeStyle={{
-              color: "#fdd835",
-              textDecoration: "none"
-            }}
-            style={{
+            style={({ isActive }) => ({
               textDecoration: "none",
-              color: "#616161"
-            }}
+              color: isActive ? "#fdd835" : "#616161"
+            })}
           >
             <ListItem button className={classes.nested}>
               <ListItemText primary="Nationality of Vessels" variant="body1" />
@@ -119,14 +103,10 @@ export function MainListItems() {
 
           <NavLink
             to="#"
-            activeStyle={{
-              color: "#fdd835",
-              textDecoration: "none"
-            }}
-            style={{
+            style={({ isActive }) => ({
               textDecoration: "none",
-              color: "#616161"
-            }}
+              color: isActive ? "#fdd835" : "#616161"
+            })}
           >
             <ListItem button className={classes.nested}>
               <ListItemText
@@ -149,14 +129,10 @@ export function MainListItems() {
         <List component="div" disablePadding>
           <NavLink
             to="/PilotageChit"
-            activeStyle={{
-              color: "#fdd835",
-              textDecoration: "none"
-            }}
-            style={{
+            style={({ isActive }) => ({
               textDecoration: "none",
-              color: "#616161"
-            }}
+              color: isActive ? "#fdd835" : "#616161"
+            })}
           >
             <ListItem button className={classes.nested}>
               <ListItemText primary="Pilotage Chit" variant="body2" />
@@ -164,14 +140,10 @@ export function MainListItems() {
           </NavLink>
           <NavLink
             to="/MastersDeclaration"
-            activeStyle={{
-              color: "#fdd835",
-              textDecoration: "none"
-            }}
-            style={{
+            style={({ isActive }) => ({
               textDecoration: "none",
-              color: "#616161"
-            }}
+              color: isActive ? "#fdd835" : "#616161"
+            })}
           >
             <ListItem button className={classes.nested}>
               <ListItemText primary="Masters Declaration" variant="body2" />
@@ -189,14 +161,10 @@ export function SecondaryListItems() {
       <ListSubheader inset>Saved reports</ListSubheader>
       <NavLink
         to="/GenericReport"
-        activeStyle={{
-          color: "#fdd835",
-          textDecoration: "none"
-        }}
-        style={{
+        style={({ isActive }) => ({
           textDecoration: "none",
-          color: "#616161"
-        }}
+          color: isActive ? "#fdd835" : "#616161"
+        })}
       >
         <ListItem button>
           <ListItemIcon>

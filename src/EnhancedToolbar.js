@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import clsx from "clsx";
-import { makeStyles } from "@material-ui/core/styles";
-import { Toolbar, Typography, IconButton, Tooltip } from "@material-ui/core";
-import { lighten } from "@material-ui/core/styles/colorManipulator";
-import DeleteIcon from "@material-ui/icons/Delete";
-import AddStaffIcon from "@material-ui/icons/PersonAdd";
-import EditIcon from "@material-ui/icons/Edit";
+import { makeStyles } from "@mui/styles";
+import { Toolbar, Typography, IconButton, Tooltip } from "@mui/material";
+import { lighten } from "@mui/material/styles";
+import DeleteIcon from "@mui/icons-material/Delete";
+import AddStaffIcon from "@mui/icons-material/PersonAdd";
+import EditIcon from "@mui/icons-material/Edit";
 import AddNewUser from "./AddNewUser";
 
 const useStyles = makeStyles(theme => ({

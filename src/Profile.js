@@ -1,7 +1,7 @@
 import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-// import Grid from "@material-ui/core/Grid";
-import Paper from "@material-ui/core/Paper";
+import { makeStyles } from "@mui/styles";
+// import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   TableHead,
   TableRow,
   Checkbox
-} from "@material-ui/core";
+} from "@mui/material";
 import EnhancedToolbar from "./EnhancedToolbar";
 import initialData from "./initial-data";
 
